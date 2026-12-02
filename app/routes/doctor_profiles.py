@@ -120,20 +120,14 @@ async def submit_doctor_application(
             review_url=review_url,
         )
 
-    except Exception as e:
-        import traceback
-
-        print("========== DOCTOR APPLICATION EMAIL ERROR ==========")
-        traceback.print_exc()
-        print("====================================================")
-
-        raise HTTPException(
-            status_code=503,
-            detail="Application saved, but email notification failed.",
+    except Exception:
+        import logging
+        logging.exception(
+            "Doctor application was saved, but admin email notification failed."
         )
 
     return {
-        "message": "Application submitted. Awaiting verification.",
+        "message": "Your application has been submitted for verification. Re-login after 24 hours to create slots.",
         "status": "pending",
     }
 
