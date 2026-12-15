@@ -250,8 +250,9 @@ def get_slots(
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user),
 ):
-    today = datetime.now().date()
-    current_time = datetime.now().time()
+    now= datetime.now()
+    today =now.date()
+    current_time = now.time()
 
     query = db.query(Slots).filter(
         Slots.doctor_id == current_user.id,
